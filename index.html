@@ -308,15 +308,17 @@
 
     <section id="forma-de-trabalhar">
 
-        <h2>Minha forma de trabalhar</h2>
+        <h2 id="work-title">Minha forma de trabalhar</h2>
 
         <p>
         Acredito que um bom software começa muito antes da primeira linha de código.
         </p>
 
-        <div class="work-container">
+        <div class="slideshow work-slideshow" id="work-slideshow" data-slideshow data-autoplay="6000" data-item-label="Etapa" role="region" aria-labelledby="work-title" aria-roledescription="carrossel">
+            <div class="slides-viewport" id="work-slides" tabindex="0" aria-label="Etapas da minha forma de trabalhar">
+        <div class="slides-track work-container">
 
-            <div class="work-card">
+            <div class="slide work-card">
                 <img src="assets/icons/requirement.png" alt="" width="56" height="56" loading="lazy" decoding="async">
                 <div class="card-intern">
                     <h3> 1 - Entender o negócio</h3>
@@ -327,7 +329,7 @@
                 </div>
             </div>
 
-            <div class="work-card">
+            <div class="slide work-card">
                 <img src="assets/icons/roadmap.png" alt="" width="56" height="56" loading="lazy" decoding="async">
                 <div class="card-intern">
                     <h3>2 - Planejar a solução</h3>
@@ -338,7 +340,7 @@
                 </div>
             </div>
 
-            <div class="work-card">
+            <div class="slide work-card">
                 <img src="assets/icons/mvp.png" alt="" width="56" height="56" loading="lazy" decoding="async">
                 <div class="card-intern">
                     <h3>3 - Entregar valor</h3>
@@ -351,6 +353,19 @@
 
         </div>
 
+            </div>
+            <div class="slideshow-controls" hidden>
+                <button type="button" data-previous aria-label="Etapa anterior" aria-controls="work-slides">&#8592;</button>
+                <div class="slide-indicators" aria-label="Escolher etapa">
+                    <button type="button" data-slide="0" aria-label="Mostrar etapa 1" aria-controls="work-slides"><span aria-hidden="true"></span></button>
+                    <button type="button" data-slide="1" aria-label="Mostrar etapa 2" aria-controls="work-slides"><span aria-hidden="true"></span></button>
+                    <button type="button" data-slide="2" aria-label="Mostrar etapa 3" aria-controls="work-slides"><span aria-hidden="true"></span></button>
+                </div>
+                <button type="button" data-next aria-label="Próxima etapa" aria-controls="work-slides">&#8594;</button>
+                <button class="autoplay-toggle" type="button" data-playback>Pausar avanço automático</button>
+            </div>
+            <p class="sr-only" data-slide-status aria-live="off" aria-atomic="true"></p>
+        </div>
     </section>
 
     <!--Contato-->
