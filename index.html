@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfólio | Bruno Santos</title>
     <meta name="description" content="Portfólio de Bruno Vieira Santos, desenvolvedor backend com foco em Python, Flask, APIs REST e soluções web.">
-    <meta name="theme-color" content="#222222">
+    <meta name="theme-color" content="#191B1B">
 
     <meta property="og:title" content="Portfólio Bruno Vieira Santos">
     <meta property="og:description" content="Página de apresentação profissional, projetos e formas de contato de Bruno Vieira Santos.">
@@ -17,44 +17,60 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu   :wght@400;500;600;700display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/navigation.js" defer></script>
+    <script type="module" src="assets/js/carousel.mjs"></script>
     
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <!-- HEADER -->
-    <header class="header" id="inicio">
-        <div class="logo">
-            <h1 id="company-name">Bruno Vieira Santos</h1>
-            <p id="company-slogan">Portfólio desenvolvido para apresentar minha trajetória como Desenvolvedor Backend.</p>
+    <header class="header">
+        <div class="header-inner">
+            <a class="logo" href="#inicio" aria-label="Bruno Santos — início">
+                <span class="monogram" aria-hidden="true">BS.</span>
+                <span>Bruno Santos</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Menu de navegação" aria-expanded="false" aria-controls="main-navigation" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span>Menu</span>
+            </button>
+            <nav class="header-actions" id="main-navigation" aria-label="Navegação principal">
+                <a href="#quemsou">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+            </nav>
         </div>
-
-        <nav class="header-actions" aria-label="Navegação principal">
-            <a href="#inicio">Início</a>
-            <a href="#quemsou">Quem Sou</a>
-            <a href="#stacks">Stacks</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#contato" class="contato">Contato</a>
-            <a href="#forma-de-trabalhar">Forma de trabalhar</a>
-        </nav>
   </header>
-  <main>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
+        <div class="hero-copy">
+            <p class="hero-role">Desenvolvedor Backend</p>
+            <h1 id="hero-title">Bruno Vieira<br>Santos<span aria-hidden="true">.</span></h1>
+            <p class="hero-specialty">Python, APIs e aplicações web.</p>
+            <p class="hero-intro">Uma visão prática de processos e resolução de problemas, hoje aplicada à construção de software.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+                <a class="button button-secondary" href="https://github.com/bruunovsanttos" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="foto-perfil">
+            <img src="assets/img/foto de perfil.jpg" width="534" height="614" alt="Bruno Vieira Santos" fetchpriority="high" decoding="async">
+        </div>
+    </section>
 
     <!--Quem sou-->
-    <section id="quemsou">
-        <h2>Quem sou</h2>
+    <section id="quemsou" aria-labelledby="about-title" tabindex="-1">
+        <h2 id="about-title">Sobre mim</h2>
         <div class="quemsou-container">
-            <div class="foto-perfil">
-                <!--Aqui vai uma foto minha -->
-                <img src="assets/img/foto de perfil.jpg">
-            </div>
+            <p class="about-lead">Experiência em processos.<br>Um olhar para soluções.</p>
             <div class="apresentacao">
-                <p>Sou desenvolvedor backend e acredito que a tecnologia deve simplificar processos e resolver problemas reais.</p>
-                <p>Ao longo de mais de 17 anos de experiência no mercado de trabalho, desenvolvi uma visão prática sobre organização, comunicação, resolução de problemas, eficiência operacional e melhoria contínua. Hoje aplico essa experiência no desenvolvimento de software, criando soluções backend com Python, utilizando Flask para o desenvolvimento de APIs e bancos de dados relacionais para integrar pessoas, sistemas e processos.</p>
-                <p>Acredito que um bom software vai além de um código bem escrito. Ele deve resolver problemas reais, simplificar processos e gerar valor para pessoas e empresas.</p>       
+                <p>Sou desenvolvedor backend com foco em Python e estudante de Análise e Desenvolvimento de Sistemas.</p>
+                <p>Minha trajetória reúne muitos anos de experiência em operações, indústria, mecânica, logística e liderança. Essa vivência ampliou minha capacidade de entender processos, identificar problemas e organizar soluções.</p>
+                <p>Hoje aplico esse olhar no desenvolvimento de software: compreender o contexto antes de escrever código, estruturar APIs e integrar sistemas e bancos de dados. Meus projetos refletem essa transição e minha evolução como desenvolvedor.</p>
             </div>
         </div>
 
@@ -158,73 +174,110 @@
     </section>
 
     <!--Projetos-->
-    <section id="projetos">
-        <h2>Projetos</h2>
-        <p>Aqui vão alguns projetos ja finalizados ou em andamento</p>
+    <section id="projetos" aria-labelledby="projects-title" tabindex="-1">
+        <h2 id="projects-title">Projetos</h2>
+        <p>Aplicações que conectam minha experiência com processos à prática do desenvolvimento.</p>
 
-        <div class="projects-container">
-            
-            <!--conteiner para colcoar os projetos aqui-->
-            <div class="project-card">
-                <img src="assets/img/ToDoList.jpg" alt="Login do projeto to do list.">
-                
-                    <h3>Api To Do List</h3><!--nome do projeto-->
-                    <p>Projeto para criação de tarefas, acompanhamento, edição, e exclusão de tarefas à fazer.</p><!--descrição basica do projeto-->
+        <div class="featured-projects">
+            <article class="featured-project" aria-labelledby="nexora-title">
+                <a class="project-preview" href="assets/img/nexora/visao-geral.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/nexora/visao-geral.jpg" width="1869" height="841" loading="lazy" decoding="async" alt="Abrir captura da visão geral da Nexora, com indicadores, riscos e oportunidades do ambiente de demonstração">
+                </a>
+                <div class="featured-body">
+                    <h3 id="nexora-title">Nexora</h3>
+                    <p>Plataforma de inteligência operacional para acompanhar indicadores, analisar riscos e oportunidades e simular decisões.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias da Nexora"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
                     <div class="project-links">
-                        <a href="https://github.com/bruunovsanttos/APIToDoList" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://apitodolist-lx7o.onrender.com" target="_blank" rel="noopener noreferrer">Link</a>
+                        <a href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer">Abrir Nexora <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/bruunovsanttos/pixaflow_projeto_imersao" target="_blank" rel="noopener noreferrer">Código da Nexora</a>
                     </div>
-                
-            </div>
-            <div class="project-card">
-                <img src="assets/img/portifolioflask.jpg" alt="Página inicial do projeto de portfólio">
-                <h3>Portfólio Flask</h3><!--nome do projeto-->
-                <p>Projeto utilizando flask para integração com formulário de preenchimento para contato.</p><!--descrição basica do projeto-->
-                <div class="project-links">
-                    <a href="https://github.com/bruunovsanttos/Site_html_flask" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://portifolio-flask-w80v.onrender.com"target="_blank" rel="noopener noreferrer" >Link</a>
+                    <details class="project-gallery">
+                        <summary>Explorar outras telas da Nexora</summary>
+                        <p>Capturas reais do ambiente de demonstração Bella Studio. Selecione uma imagem para ampliar.</p>
+                        <div class="gallery-grid">
+                            <a href="assets/img/nexora/dados-diarios.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/dados-diarios.jpg" width="1864" height="844" loading="lazy" decoding="async" alt="Ampliar tela de registro de dados diários da Nexora"><span>Dados diários</span></a>
+                            <a href="assets/img/nexora/simulacoes.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/simulacoes.jpg" width="1745" height="830" loading="lazy" decoding="async" alt="Ampliar simulador de decisões da Nexora"><span>Simulações</span></a>
+                            <a href="assets/img/nexora/riscos.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/riscos.jpg" width="1745" height="821" loading="lazy" decoding="async" alt="Ampliar central de riscos da Nexora"><span>Riscos</span></a>
+                            <a href="assets/img/nexora/oportunidades.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/oportunidades.jpg" width="1745" height="836" loading="lazy" decoding="async" alt="Ampliar central de oportunidades da Nexora"><span>Oportunidades</span></a>
+                            <a href="assets/img/nexora/assistente.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/assistente.jpg" width="1819" height="865" loading="lazy" decoding="async" alt="Ampliar assistente contextual da Nexora"><span>Assistente</span></a>
+                        </div>
+                    </details>
                 </div>
-            </div>
-            
-            <div class="project-card">
-                <img src="assets/img/landingpage.jpg" alt="Foto da landing page do açaí da vila">
-                <h3>Landing Page</h3><!--nome do projeto-->
-                <p>Projeto criado pensando em uma loja de venda de açaí.</p><!--descrição basica do projeto-->
-                <div class="project-links">
-                    <a href="https://github.com/bruunovsanttos/outlet-store" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://bruunovsanttos.github.io/outlet-store/" target="_blank" rel="noopener noreferrer" >Link</a>
+            </article>
+
+            <article class="featured-project" aria-labelledby="md-title">
+                <a class="project-preview" href="assets/img/md-transportes.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/md-transportes.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Abrir captura do site MD Transportes, com caminhão azul e carro na plataforma">
+                </a>
+                <div class="featured-body">
+                    <h3 id="md-title">MD Transportes</h3>
+                    <p>Site institucional para transporte de veículos, com apresentação da empresa, informações de atendimento e canais de contato.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias de MD Transportes"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                    <div class="project-links">
+                        <a href="https://bruunovsanttos.github.io/MDtransportes/" target="_blank" rel="noopener noreferrer">Abrir MD Transportes <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/bruunovsanttos/MDtransportes" target="_blank" rel="noopener noreferrer">Código de MD Transportes</a>
+                    </div>
                 </div>
-            </div>
-            <div class="project-card">
-                <img src="assets/img/port.jpeg" alt="">
-                <h3>Portifólio</h3><!--nome do projeto-->
-                <p>Este projeto foi feito para adicionar projetos com utilização de html e css</p><!--descrição basica do projeto-->
-                <div class="project-links">
-                    <a href="https://github.com/bruunovsanttos/portifolio" target="_blank" rel="noopener noreferrer">GitHub</a><a href="" target="_blank" rel="noopener noreferrer">Link ainda em contrução</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="assets/img/resumo_mensal.png" alt="">
-                <h3>Rastreador de Despesas CLI</h3><!--nome do projeto-->
-                <p>Criação de lista de despesas utilizando o terminal.</p><!--descrição basica do projeto-->
-                <div class="project-links">
-                    <a href="https://github.com/bruunovsanttos/Rastreador_de_Despesas" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="assets/img/comocriarreadme.jpg" alt="Como criar um bom readme foto do repositório">
-                <h3>Como Criar um bom Readme</h3><!--nome do projeto-->
-                <p>Projeto para ajudar a comunidade com algo útil para criação.</p><!--descrição basica do projeto-->
-                <div class="project-links">
-                    <a href="https://github.com/bruunovsanttos/Como-Criar-um-bom-README" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="" alt="">
-                <h3>Hero Manager API</h3><!--nome do projeto-->
-                <p>Criação de Api para alocação de Hérois para ameaças.</p><!--descrição basica do projeto-->
-                <div class="project-links">
-                    <a href="https://github.com/bruunovsanttos/challenges" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
+            </article>
+        </div>
+
+        <div class="other-projects-heading">
+            <h3 id="other-projects-title" class="other-projects-title">Outros projetos</h3>
+            <div class="carousel-controls" hidden>
+                <button type="button" data-direction="previous" aria-label="Projetos anteriores" aria-controls="project-rail">←</button>
+                <button type="button" data-direction="next" aria-label="Próximos projetos" aria-controls="project-rail">→</button>
             </div>
         </div>
+        <p class="rail-instructions" id="rail-instructions">Deslize para explorar. Pelo teclado, use as setas com a faixa selecionada ou Tab para acessar os links.</p>
+        <div class="project-rail" id="project-rail" role="region" aria-labelledby="other-projects-title" aria-describedby="rail-instructions" tabindex="0">
+            <ul class="projects-container">
+                <li class="project-card">
+                    <div class="api-preview"><span>API REST</span><p>Heróis, ameaças<br>e missões.</p></div>
+                    <h4>Hero Management API</h4>
+                    <p>Gerenciamento de heróis e missões, com autenticação e regras de negócio.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias"><li>Python</li><li>Flask</li><li>PostgreSQL</li></ul>
+                    <div class="project-links"><a href="https://github.com/bruunovsanttos/Hero-Management-API" target="_blank" rel="noopener noreferrer">Código e documentação <span class="sr-only">da Hero Management API</span></a></div>
+                </li>
+                <li class="project-card">
+                    <img class="project-thumbnail" src="assets/img/ToDoList.jpg" width="639" height="592" loading="lazy" decoding="async" alt="Tela de login da API ToDo List">
+                    <h4>API ToDo List</h4>
+                    <p>Criação, edição e acompanhamento de tarefas com autenticação de usuários.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
+                    <div class="project-links"><a href="https://github.com/bruunovsanttos/APIToDoList" target="_blank" rel="noopener noreferrer">Código <span class="sr-only">da API ToDo List</span></a><a href="https://apitodolist-lx7o.onrender.com" target="_blank" rel="noopener noreferrer">Aplicação <span class="sr-only">API ToDo List</span></a></div>
+                </li>
+                <li class="project-card">
+                    <img class="project-thumbnail" src="assets/img/portifolioflask.jpg" width="1310" height="529" loading="lazy" decoding="async" alt="Página inicial do Portfólio Flask">
+                    <h4>Portfólio Flask</h4>
+                    <p>Aplicação web com formulário de contato integrado ao backend.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias"><li>Python</li><li>Flask</li><li>HTML e CSS</li></ul>
+                    <div class="project-links"><a href="https://github.com/bruunovsanttos/Site_html_flask" target="_blank" rel="noopener noreferrer">Código <span class="sr-only">do Portfólio Flask</span></a><a href="https://portifolio-flask-w80v.onrender.com" target="_blank" rel="noopener noreferrer">Aplicação <span class="sr-only">Portfólio Flask</span></a></div>
+                </li>
+                <li class="project-card">
+                    <img class="project-thumbnail" src="assets/img/resumo_mensal.png" width="1034" height="568" loading="lazy" decoding="async" alt="Resumo mensal no terminal do Rastreador de Despesas">
+                    <h4>Rastreador de Despesas CLI</h4>
+                    <p>Registro e consulta de despesas por uma interface de linha de comando.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias"><li>Python</li><li>CLI</li></ul>
+                    <div class="project-links"><a href="https://github.com/bruunovsanttos/Rastreador_de_Despesas" target="_blank" rel="noopener noreferrer">Código e documentação <span class="sr-only">do Rastreador de Despesas CLI</span></a></div>
+                </li>
+                <li class="project-card">
+                    <img class="project-thumbnail evolution-thumbnail" src="assets/img/portfolio-antes.png" width="1440" height="2448" loading="lazy" decoding="async" alt="Captura real da versão original deste portfólio">
+                    <h4>Portfólio pessoal</h4>
+                    <p>Evolução da apresentação, identidade visual, acessibilidade e organização dos projetos.</p>
+                    <ul class="project-technologies" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                    <div class="project-links"><a href="#evolucao-portfolio">Conhecer a evolução</a><a href="https://github.com/bruunovsanttos/portfolio" target="_blank" rel="noopener noreferrer">Código <span class="sr-only">do portfólio pessoal</span></a></div>
+                </li>
+            </ul>
+        </div>
+        <details class="portfolio-history" id="evolucao-portfolio">
+            <summary>Evolução deste portfólio</summary>
+            <p>Da primeira apresentação em HTML e CSS a uma estrutura com mais contexto sobre minha trajetória, projetos reais e navegação acessível. As capturas registram mudanças implementadas no próprio site.</p>
+            <div class="evolution-comparison">
+                <a href="assets/img/portfolio-antes.png" target="_blank" rel="noopener noreferrer">Ver captura original</a>
+                <a href="assets/img/portfolio-apresentacao.png" target="_blank" rel="noopener noreferrer">Ver apresentação após a primeira etapa</a>
+                <a href="https://github.com/bruunovsanttos/portfolio/commits/main/" target="_blank" rel="noopener noreferrer">Histórico de alterações no GitHub</a>
+            </div>
+            <p>As decisões incluem preservar a foto original, melhorar contraste e foco e separar os destaques da faixa de outros projetos.</p>
+        </details>
     </section>
 
     <!--Contato-->
@@ -317,6 +370,10 @@
         <a href="https://github.com/bruunovsanttos" target="_blank" rel="noopener noreferrer"><img src="assets/icons/github.png" alt="GitHub"></a>
     </div>
   </footer>
-<a href="https://wa.me/5511949651772" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="https://wa.me/5511949651772" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5h.1c6.5 0 11.9-5.4 11.9-11.9 0-3.2-1.2-6.2-3.5-8.5ZM12 21.9c-1.8 0-3.5-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.3-.4A9.9 9.9 0 0 1 2 11.9C2 6.5 6.5 2 12 2c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.5 10-9.9 10Zm5.4-7.5c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-1.7-.8-2.9-1.6-4-3.5-.3-.5.3-.4.8-1.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1-1.1 2.5s1.1 2.8 1.3 3c.1.2 2.1 3.2 5 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/>
+    </svg>
+</a>
 </body>
 </html>
