@@ -8,15 +8,15 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
     const indicators = [...controls.querySelectorAll('[data-slide]')];
     const status = root.querySelector('[data-slide-status]');
     const autoplayDelay = Number(root.dataset.autoplay) || 0;
-    const playbackToggle = root.querySelector('[data-playback]');
     const itemLabel = root.dataset.itemLabel || 'Captura';
     let current = 0;
     let scrollTimer;
     let playbackTimer;
-    let explicitlyPaused = false;
+    let visible = false;
     let pointerActive = false;
     let wheelActive = false;
     let wheelTimer;
+    let resetAfterScroll = false;
 
     function update(index, announce = true) {
         current = index;
@@ -36,24 +36,17 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
 
     function syncPlayback() {
         clearTimeout(playbackTimer);
-        if (!autoplayDelay) return;
-        playbackToggle.disabled = reducedMotion.matches;
-        playbackToggle.textContent = reducedMotion.matches
-            ? 'Pausado'
-            : explicitlyPaused ? 'Retomar' : 'Pausar';
-        const playbackLabel = reducedMotion.matches
-            ? 'Avanço automático desativado pela preferência de movimento reduzido'
-            : explicitlyPaused ? 'Retomar avanço automático' : 'Pausar avanço automático';
-        playbackToggle.setAttribute('aria-label', playbackLabel);
-        playbackToggle.title = playbackLabel;
+        if (!autoplayDelay || !visible) return;
         const keyboardFocus = root.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
         const reading = (hoverAvailable.matches && root.matches(':hover')) || keyboardFocus || pointerActive || wheelActive;
-        if (!explicitlyPaused && !reducedMotion.matches && !reading && !document.hidden) {
+        if (!reducedMotion.matches && !reading && !document.hidden) {
             playbackTimer = setTimeout(() => select(current + 1, false), autoplayDelay);
         }
     }
 
     function select(index, manual = true) {
+        clearTimeout(scrollTimer);
+        resetAfterScroll = false;
         const next = (index + slides.length) % slides.length;
         update(next, manual);
         viewport.scrollTo({ left: next * viewport.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -71,14 +64,18 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
         else select(current + (event.key === 'ArrowRight' ? 1 : -1));
     });
     viewport.addEventListener('scroll', () => {
+        if (pointerActive || wheelActive) resetAfterScroll = true;
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(() => {
             const index = Math.min(slides.length - 1, Math.max(0, Math.round(viewport.scrollLeft / viewport.clientWidth)));
-            if (index !== current) update(index, !autoplayDelay || explicitlyPaused || pointerActive);
+            if (index !== current) update(index, !autoplayDelay || resetAfterScroll);
+            if (resetAfterScroll) {
+                resetAfterScroll = false;
+                syncPlayback();
+            }
         }, 120);
     }, { passive: true });
     if (autoplayDelay) {
-        playbackToggle.addEventListener('click', () => { explicitlyPaused = !explicitlyPaused; syncPlayback(); });
         root.addEventListener('pointerdown', () => { pointerActive = true; syncPlayback(); });
         const endPointerInteraction = () => {
             if (!pointerActive) return;
@@ -100,6 +97,10 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
         root.addEventListener('focusout', () => queueMicrotask(syncPlayback));
         document.addEventListener('visibilitychange', syncPlayback);
         reducedMotion.addEventListener('change', syncPlayback);
+        new IntersectionObserver(entries => {
+            visible = entries[0].isIntersecting;
+            syncPlayback();
+        }).observe(root.closest('section') || root);
     }
     new ResizeObserver(() => viewport.scrollTo({ left: current * viewport.clientWidth, behavior: 'instant' })).observe(viewport);
     controls.hidden = false;
