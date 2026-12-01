@@ -5,3 +5,8 @@ export function getCarouselState(scrollLeft, scrollWidth, viewportWidth) {
         atEnd: scrollLeft >= maxScroll - 1,
     };
 }
+
+export function shouldShowContactHint(scrollY, documentHeight, viewportHeight) {
+    const scrollableHeight = documentHeight - viewportHeight;
+    return scrollableHeight > 0 && scrollY > scrollableHeight / 2;
+}
