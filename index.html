@@ -34,6 +34,7 @@
     <script src="assets/js/navigation.js" defer></script>
     <script type="module" src="assets/js/carousel.mjs"></script>
     <script type="module" src="assets/js/contact.mjs"></script>
+    <script type="module" src="assets/js/slideshow.mjs"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -204,9 +205,31 @@
 
         <div class="featured-projects">
             <article class="featured-project" aria-labelledby="nexora-title">
-                <a class="project-preview" href="assets/img/nexora/visao-geral.jpg" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/img/nexora/visao-geral.jpg" width="1869" height="841" loading="lazy" decoding="async" alt="Abrir captura da visão geral da Nexora, com indicadores, riscos e oportunidades do ambiente de demonstração">
-                </a>
+                <div class="slideshow nexora-gallery" id="nexora-gallery" data-slideshow role="region" aria-label="Capturas da Nexora" aria-roledescription="carrossel">
+                    <div class="slides-viewport" id="nexora-slides" tabindex="0" aria-label="Capturas da Nexora: use as setas para navegar">
+                        <div class="slides-track">
+                            <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: visão geral (nova guia)"><img src="assets/img/nexora/visao-geral.jpg" width="1869" height="841" loading="lazy" decoding="async" alt="Visão geral da Nexora no ambiente de demonstração Bella Studio"></a>
+                            <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: dados diários (nova guia)"><img src="assets/img/nexora/dados-diarios.jpg" width="1864" height="844" loading="lazy" decoding="async" alt="Dados diários da Nexora no ambiente de demonstração Bella Studio"></a>
+                            <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: simulações (nova guia)"><img src="assets/img/nexora/simulacoes.jpg" width="1745" height="830" loading="lazy" decoding="async" alt="Simulações da Nexora no ambiente de demonstração Bella Studio"></a>
+                            <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: riscos (nova guia)"><img src="assets/img/nexora/riscos.jpg" width="1745" height="821" loading="lazy" decoding="async" alt="Riscos da Nexora no ambiente de demonstração Bella Studio"></a>
+                            <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: oportunidades (nova guia)"><img src="assets/img/nexora/oportunidades.jpg" width="1745" height="836" loading="lazy" decoding="async" alt="Oportunidades da Nexora no ambiente de demonstração Bella Studio"></a>
+                            <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: assistente (nova guia)"><img src="assets/img/nexora/assistente.jpg" width="1819" height="865" loading="lazy" decoding="async" alt="Assistente da Nexora no ambiente de demonstração Bella Studio"></a>
+                        </div>
+                    </div>
+                    <div class="slideshow-controls" hidden>
+                        <button type="button" data-previous aria-label="Captura anterior" aria-controls="nexora-slides">←</button>
+                        <div class="slide-indicators" aria-label="Escolher captura">
+                            <button type="button" data-slide="0" aria-label="Mostrar captura 1" aria-controls="nexora-slides"><span aria-hidden="true"></span></button>
+                            <button type="button" data-slide="1" aria-label="Mostrar captura 2" aria-controls="nexora-slides"><span aria-hidden="true"></span></button>
+                            <button type="button" data-slide="2" aria-label="Mostrar captura 3" aria-controls="nexora-slides"><span aria-hidden="true"></span></button>
+                            <button type="button" data-slide="3" aria-label="Mostrar captura 4" aria-controls="nexora-slides"><span aria-hidden="true"></span></button>
+                            <button type="button" data-slide="4" aria-label="Mostrar captura 5" aria-controls="nexora-slides"><span aria-hidden="true"></span></button>
+                            <button type="button" data-slide="5" aria-label="Mostrar captura 6" aria-controls="nexora-slides"><span aria-hidden="true"></span></button>
+                        </div>
+                        <button type="button" data-next aria-label="Próxima captura" aria-controls="nexora-slides">→</button>
+                    </div>
+                    <p class="sr-only" data-slide-status aria-live="polite" aria-atomic="true"></p>
+                </div>
                 <div class="featured-body">
                     <h3 id="nexora-title">Nexora</h3>
                     <p>Plataforma de inteligência operacional para acompanhar indicadores, analisar riscos e oportunidades e simular decisões.</p>
@@ -215,23 +238,12 @@
                         <a href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer">Abrir Nexora <span aria-hidden="true">↗</span></a>
                         <a href="https://github.com/bruunovsanttos/pixaflow_projeto_imersao" target="_blank" rel="noopener noreferrer">Código da Nexora</a>
                     </div>
-                    <details class="project-gallery">
-                        <summary>Explorar outras telas da Nexora</summary>
-                        <p>Capturas reais do ambiente de demonstração Bella Studio. Selecione uma imagem para ampliar.</p>
-                        <div class="gallery-grid">
-                            <a href="assets/img/nexora/dados-diarios.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/dados-diarios.jpg" width="1864" height="844" loading="lazy" decoding="async" alt="Ampliar tela de registro de dados diários da Nexora"><span>Dados diários</span></a>
-                            <a href="assets/img/nexora/simulacoes.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/simulacoes.jpg" width="1745" height="830" loading="lazy" decoding="async" alt="Ampliar simulador de decisões da Nexora"><span>Simulações</span></a>
-                            <a href="assets/img/nexora/riscos.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/riscos.jpg" width="1745" height="821" loading="lazy" decoding="async" alt="Ampliar central de riscos da Nexora"><span>Riscos</span></a>
-                            <a href="assets/img/nexora/oportunidades.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/oportunidades.jpg" width="1745" height="836" loading="lazy" decoding="async" alt="Ampliar central de oportunidades da Nexora"><span>Oportunidades</span></a>
-                            <a href="assets/img/nexora/assistente.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/nexora/assistente.jpg" width="1819" height="865" loading="lazy" decoding="async" alt="Ampliar assistente contextual da Nexora"><span>Assistente</span></a>
-                        </div>
-                    </details>
                 </div>
             </article>
 
             <article class="featured-project" aria-labelledby="md-title">
-                <a class="project-preview" href="assets/img/md-transportes.png" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/img/md-transportes.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Abrir captura do site MD Transportes, com caminhão azul e carro na plataforma">
+                <a class="project-preview" href="https://bruunovsanttos.github.io/MDtransportes/" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/md-transportes.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Abrir site MD Transportes (nova guia): caminhão azul e carro na plataforma">
                 </a>
                 <div class="featured-body">
                     <h3 id="md-title">MD Transportes</h3>
