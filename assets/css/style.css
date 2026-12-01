@@ -72,11 +72,13 @@ section + section { border-top: 1px solid var(--border-color); }
 .apresentacao p:first-child { color: var(--text-color); }
 
 /* Existing sections retain their content until their respective stages. */
-.container-badge { display: flex; flex-wrap: wrap; gap: 12px; }
-.badge { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px 16px; }
+#stacks h2 { text-align: center; }
+.container-badge { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 960px; margin-inline: auto; }
+.badge { min-width: 132px; background: var(--surface-color); border: 1px solid #777777; border-radius: 6px; padding: 12px 18px; color: var(--text-color); }
 .badge-content { display: flex; align-items: center; gap: 10px; }
-.badge img { width: 24px; height: 24px; object-fit: contain; }
-.badge span { font-size: .9rem; }
+.badge-content { justify-content: center; }
+.badge img { width: 32px; height: 32px; padding: 4px; background: var(--text-color); border-radius: 5px; object-fit: contain; }
+.badge span { font-size: .95rem; font-weight: 500; }
 #projetos > p, .contact-total > p, #forma-de-trabalhar > p { color: var(--text-secondary); margin-bottom: 28px; max-width: 68ch; }
 .featured-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
 .featured-project { min-width: 0; border: 1px solid var(--border-color); border-radius: 10px; background: var(--surface-color); }
@@ -104,7 +106,7 @@ section + section { border-top: 1px solid var(--border-color); }
 .project-rail { min-width: 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 4px; padding: 6px 4px 16px; scrollbar-color: var(--primary-color) var(--surface-color); }
 .projects-container { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 300px); gap: 20px; }
 .project-card { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 10px; }
-.project-card { scroll-snap-align: start; }
+.project-card { position: relative; scroll-snap-align: start; }
 .project-card .project-thumbnail { width: 100%; height: 150px; object-fit: contain; background: var(--background-color); border-radius: 4px; }
 .project-card .evolution-thumbnail { object-fit: cover; object-position: top; }
 .api-preview { min-height: 150px; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px; background: var(--background-color); border-radius: 4px; }
