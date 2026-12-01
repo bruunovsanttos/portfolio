@@ -205,7 +205,7 @@
 
         <div class="featured-projects">
             <article class="featured-project" aria-labelledby="nexora-title">
-                <div class="slideshow nexora-gallery" id="nexora-gallery" data-slideshow role="region" aria-label="Capturas da Nexora" aria-roledescription="carrossel">
+                <div class="slideshow nexora-gallery project-media" id="nexora-gallery" data-slideshow role="region" aria-label="Capturas da Nexora" aria-roledescription="carrossel">
                     <div class="slides-viewport" id="nexora-slides" tabindex="0" aria-label="Capturas da Nexora: use as setas para navegar">
                         <div class="slides-track">
                             <a class="slide" href="https://pixaflow-projeto-imersao.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nexora: visão geral (nova guia)"><img src="assets/img/nexora/visao-geral.jpg" width="1869" height="841" loading="lazy" decoding="async" alt="Visão geral da Nexora no ambiente de demonstração Bella Studio"></a>
@@ -242,9 +242,12 @@
             </article>
 
             <article class="featured-project" aria-labelledby="md-title">
+                <div class="project-media">
                 <a class="project-preview" href="https://bruunovsanttos.github.io/MDtransportes/" target="_blank" rel="noopener noreferrer">
                     <img src="assets/img/md-transportes.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Abrir site MD Transportes (nova guia): caminhão azul e carro na plataforma">
                 </a>
+                    <p class="media-caption">Site institucional para transporte de veículos</p>
+                </div>
                 <div class="featured-body">
                     <h3 id="md-title">MD Transportes</h3>
                     <p>Site institucional para transporte de veículos, com apresentação da empresa, informações de atendimento e canais de contato.</p>
@@ -319,7 +322,7 @@
         <div class="slides-track work-container">
 
             <div class="slide work-card">
-                <img src="assets/icons/requirement.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+                <svg class="work-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
                 <div class="card-intern">
                     <h3> 1 - Entender o negócio</h3>
 
@@ -330,7 +333,7 @@
             </div>
 
             <div class="slide work-card">
-                <img src="assets/icons/roadmap.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+                <svg class="work-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8"/></svg>
                 <div class="card-intern">
                     <h3>2 - Planejar a solução</h3>
 
@@ -341,7 +344,7 @@
             </div>
 
             <div class="slide work-card">
-                <img src="assets/icons/mvp.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+                <svg class="work-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></svg>
                 <div class="card-intern">
                     <h3>3 - Entregar valor</h3>
 
@@ -362,7 +365,7 @@
                     <button type="button" data-slide="2" aria-label="Mostrar etapa 3" aria-controls="work-slides"><span aria-hidden="true"></span></button>
                 </div>
                 <button type="button" data-next aria-label="Próxima etapa" aria-controls="work-slides">&#8594;</button>
-                <button class="autoplay-toggle" type="button" data-playback>Pausar avanço automático</button>
+                <button class="autoplay-toggle" type="button" data-playback aria-label="Pausar avanço automático">Pausar</button>
             </div>
             <p class="sr-only" data-slide-status aria-live="off" aria-atomic="true"></p>
         </div>
@@ -394,7 +397,7 @@
 
   <!--rodape-->
   <footer class="rodape">
-    <p>© 2026 Bruno Vieira Santos. Feito com HTML, CSS e JavaScript.</p>
+    <p>© 2026 Bruno Vieira Santos.</p>
     <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
   </footer>
 <a href="https://wa.me/5511949651772" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">

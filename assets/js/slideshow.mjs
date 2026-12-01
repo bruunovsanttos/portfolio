@@ -1,4 +1,5 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const hoverAvailable = window.matchMedia('(hover: hover)');
 
 document.querySelectorAll('[data-slideshow]').forEach(root => {
     const viewport = root.querySelector('.slides-viewport');
@@ -12,8 +13,10 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
     let current = 0;
     let scrollTimer;
     let playbackTimer;
-    let manuallyPaused = false;
-    let visible = false;
+    let explicitlyPaused = false;
+    let pointerActive = false;
+    let wheelActive = false;
+    let wheelTimer;
 
     function update(index, announce = true) {
         current = index;
@@ -36,22 +39,21 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
         if (!autoplayDelay) return;
         playbackToggle.disabled = reducedMotion.matches;
         playbackToggle.textContent = reducedMotion.matches
-            ? 'Avanço automático desativado'
-            : manuallyPaused ? 'Retomar avanço automático' : 'Pausar avanço automático';
-        const reading = root.matches(':hover') || root.contains(document.activeElement);
-        if (!manuallyPaused && !reducedMotion.matches && !reading && visible && !document.hidden) {
+            ? 'Pausado'
+            : explicitlyPaused ? 'Retomar' : 'Pausar';
+        const playbackLabel = reducedMotion.matches
+            ? 'Avanço automático desativado pela preferência de movimento reduzido'
+            : explicitlyPaused ? 'Retomar avanço automático' : 'Pausar avanço automático';
+        playbackToggle.setAttribute('aria-label', playbackLabel);
+        playbackToggle.title = playbackLabel;
+        const keyboardFocus = root.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+        const reading = (hoverAvailable.matches && root.matches(':hover')) || keyboardFocus || pointerActive || wheelActive;
+        if (!explicitlyPaused && !reducedMotion.matches && !reading && !document.hidden) {
             playbackTimer = setTimeout(() => select(current + 1, false), autoplayDelay);
         }
     }
 
-    function pauseManually() {
-        if (!autoplayDelay) return;
-        manuallyPaused = true;
-        syncPlayback();
-    }
-
     function select(index, manual = true) {
-        if (manual) pauseManually();
         const next = (index + slides.length) % slides.length;
         update(next, manual);
         viewport.scrollTo({ left: next * viewport.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -72,20 +74,32 @@ document.querySelectorAll('[data-slideshow]').forEach(root => {
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(() => {
             const index = Math.min(slides.length - 1, Math.max(0, Math.round(viewport.scrollLeft / viewport.clientWidth)));
-            if (index !== current) update(index, !autoplayDelay || manuallyPaused);
+            if (index !== current) update(index, !autoplayDelay || explicitlyPaused || pointerActive);
         }, 120);
     }, { passive: true });
-    viewport.addEventListener('pointerdown', pauseManually);
-    viewport.addEventListener('wheel', event => { if (event.deltaX) pauseManually(); }, { passive: true });
     if (autoplayDelay) {
-        playbackToggle.addEventListener('click', () => { manuallyPaused = !manuallyPaused; syncPlayback(); });
+        playbackToggle.addEventListener('click', () => { explicitlyPaused = !explicitlyPaused; syncPlayback(); });
+        root.addEventListener('pointerdown', () => { pointerActive = true; syncPlayback(); });
+        const endPointerInteraction = () => {
+            if (!pointerActive) return;
+            pointerActive = false;
+            syncPlayback();
+        };
+        window.addEventListener('pointerup', endPointerInteraction);
+        window.addEventListener('pointercancel', endPointerInteraction);
+        viewport.addEventListener('wheel', event => {
+            if (!event.deltaX) return;
+            wheelActive = true;
+            syncPlayback();
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => { wheelActive = false; syncPlayback(); }, 200);
+        }, { passive: true });
         root.addEventListener('mouseenter', syncPlayback);
         root.addEventListener('mouseleave', syncPlayback);
         root.addEventListener('focusin', syncPlayback);
         root.addEventListener('focusout', () => queueMicrotask(syncPlayback));
         document.addEventListener('visibilitychange', syncPlayback);
         reducedMotion.addEventListener('change', syncPlayback);
-        new IntersectionObserver(entries => { visible = entries[0].isIntersecting; syncPlayback(); }, { threshold: .5 }).observe(root);
     }
     new ResizeObserver(() => viewport.scrollTo({ left: current * viewport.clientWidth, behavior: 'instant' })).observe(viewport);
     controls.hidden = false;
