@@ -16,7 +16,7 @@ Na pasta do projeto, execute `python -m http.server 4178 --bind 127.0.0.1` e abr
 - `assets/img/`: capturas locais dos projetos e retrato otimizado.
 - `assets/fonts/`: Bricolage Grotesque e Manrope, com licenças SIL Open Font License incluídas.
 
-Os projetos são apresentados como exemplos de soluções; o site não atribui métricas comerciais, depoimentos ou relações de contratação não documentadas. O endereço `outlet-store` publica Açaí da Vila, nome utilizado na vitrine. A fotografia original `foto de perfil.jpg` foi preservada.
+Os projetos são apresentados como exemplos de soluções; o site não atribui métricas comerciais, depoimentos ou relações de contratação não documentadas. O Bruno Santos Dev é meu portfólio pessoal de desenvolvedor, publicado em domínio próprio. A fotografia original `foto de perfil.jpg` foi preservada.
 
 ## Validação de navegador
 
