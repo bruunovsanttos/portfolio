@@ -49,17 +49,19 @@ const server = http.createServer((request, response) => {
     const failedPreview = await noMedia.newPage();
     await failedPreview.route('**/assets/img/hero-atelier-*', route => route.abort());
     await failedPreview.goto(url, { waitUntil: 'networkidle' });
-    await failedPreview.waitForFunction(() => document.querySelector('.stage').dataset.mediaState === 'error');
+    await failedPreview.waitForFunction(() => document.querySelector('#hero-atelier').dataset.mediaState === 'error');
     assert.equal(await failedPreview.locator('h1').isVisible(), true, 'Falha da prévia não bloqueia a oferta');
-    assert.equal(await failedPreview.locator('.hero .button').isVisible(), true, 'Falha da prévia não bloqueia o orçamento');
+    assert.equal(await failedPreview.locator('.hero .ui-button--primary').isVisible(), true, 'Falha da prévia não bloqueia o orçamento');
     await noMedia.close();
     const tablet = await browser.newContext({ viewport: { width: 900, height: 1000 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const tabletPage = await tablet.newPage();
     await tabletPage.goto(url, { waitUntil: 'networkidle' });
-    const featuredImage = tabletPage.locator('.project-featured .work-image img');
-    await featuredImage.scrollIntoViewIfNeeded();
-    await featuredImage.evaluate(image => image.decode());
-    assert.ok(await featuredImage.evaluate(image => image.naturalWidth + 2 >= image.getBoundingClientRect().width), 'A prévia protagonista mantém definição na largura inteira do tablet');
+    const featuredImages = await tabletPage.locator('.project-featured .work-image img').all();
+    for (const featuredImage of featuredImages) {
+      await featuredImage.scrollIntoViewIfNeeded();
+      await featuredImage.evaluate(image => image.decode());
+      assert.ok(await featuredImage.evaluate(image => image.naturalWidth + 2 >= image.getBoundingClientRect().width), 'A prévia protagonista mantém definição na largura inteira do tablet');
+    }
     await tablet.close();
 
     for (const width of [360, 390, 768, 1440]) {
