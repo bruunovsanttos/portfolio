@@ -1,17 +1,13 @@
 /** Progressive motion: the document stays readable before and without this module. */
 export function enhanceExperience() {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const wide = matchMedia('(min-width: 901px) and (pointer: fine)');
   const animations = new Set();
   const progress = document.querySelector('.reading-progress span');
   const header = document.querySelector('.header');
-  const hero = document.querySelector('.hero');
-  const scene = document.querySelector('.stage-scene');
   const stage = document.querySelector('.stage');
   const links = [...document.querySelectorAll('.navlinks a')];
   let sections = [];
   let maxScroll = 1;
-  let heroHeight = 0;
   let frame = 0;
   let activeHash;
 
@@ -42,9 +38,6 @@ export function enhanceExperience() {
         else link.removeAttribute('aria-current');
       });
     }
-    if (y <= heroHeight && !motion.matches && wide.matches) {
-      scene.style.setProperty('--hero-shift', `${Math.min(18, y * .045)}px`);
-    }
   }
 
   function schedule() {
@@ -53,14 +46,12 @@ export function enhanceExperience() {
 
   function measure() {
     maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    heroHeight = hero.offsetTop + hero.offsetHeight;
     sections = links.map(link => ({ hash: link.hash, top: document.querySelector(link.hash).getBoundingClientRect().top + scrollY }));
     schedule();
   }
 
   function reduce() {
     if (motion.matches) animations.forEach(animation => animation.cancel());
-    if (motion.matches || !wide.matches) scene.style.removeProperty('--hero-shift');
     schedule();
   }
 
@@ -77,12 +68,13 @@ export function enhanceExperience() {
   }, { threshold: .14 });
   document.querySelectorAll('[data-chapter-reveal]').forEach(element => reveal.observe(element));
 
-  document.querySelectorAll('.work-image img, .stage .browser img').forEach(image => {
-    const container = image.closest('.work-image') || stage;
+  document.querySelectorAll('.work-image img, .stage .visual-card-main img').forEach(image => {
+    const container = image.closest('.work-image, [data-project-slide]');
+    const isFirstPreview = container.id === 'hero-atelier';
     function settled() {
       const ready = image.naturalWidth > 0;
       container.dataset.mediaState = ready ? 'ready' : 'error';
-      if (ready && container === stage) animate(stage, [{ transform: 'translateY(16px) scale(.985)' }, { transform: 'none' }], 650);
+      if (ready && isFirstPreview) animate(stage, [{ transform: 'translateY(16px) scale(.985)' }, { transform: 'none' }], 650);
     }
     if (image.complete) settled();
     else {
@@ -95,7 +87,6 @@ export function enhanceExperience() {
   addEventListener('resize', measure, { passive: true });
   addEventListener('pageshow', measure);
   motion.addEventListener('change', reduce);
-  wide.addEventListener('change', reduce);
   // FAQ, image decode and font swap can change the document height after startup.
   const size = new ResizeObserver(measure);
   size.observe(document.body);

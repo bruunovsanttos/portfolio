@@ -4,26 +4,27 @@ Vitrine de sites institucionais, landing pages, catálogos digitais, agentes de 
 
 ## Visualizar localmente
 
-Na pasta do projeto, execute `python -m http.server 4178 --bind 127.0.0.1` e abra `http://127.0.0.1:4178/`. Use HTTP: abrir diretamente por `file://` pode bloquear os módulos JavaScript. Conteúdo e links continuam disponíveis sem JavaScript.
+Na pasta do projeto, execute `python -m http.server 4178 --bind 127.0.0.1` e abra [http://127.0.0.1:4178/](http://127.0.0.1:4178/). No Windows, use `py` se o comando `python` não estiver disponível.
+
+Use HTTP para carregar os módulos JavaScript. Sem JavaScript, os conteúdos, a navegação e os links continuam disponíveis.
 
 ## Organização
 
 - `index.html`: conteúdo, serviços, projetos, perguntas frequentes e contatos.
-- `assets/css/style.css`: fontes locais, identidade visual e responsividade.
-- `assets/js/main.mjs`: navegação e carregamento independente da experiência visual.
-- `assets/js/experience.mjs`: entrada da marca, profundidade discreta da vitrine, transições de capítulos, progresso de leitura, seção ativa e estados de falha das prévias. Não bloqueia o conteúdo.
-- `assets/js/premium/`: módulos do Premium Web Starter; a navegação usa PremiumNavigation. HeroReveal da primeira versão foi preservado, mas não é inicializado.
-- `assets/img/`: capturas locais dos projetos e retrato otimizado.
-- `assets/fonts/`: Bricolage Grotesque e Manrope, com licenças SIL Open Font License incluídas.
+- `assets/css/`: estilos de base, direção editorial, tokens e componentes de ação.
+- `assets/js/main.mjs`: inicialização do carrossel, navegação e carregamento da experiência visual.
+- `assets/js/project-carousel.mjs`: alternância de Ateliê Rosé e Bruno Dev a cada 5 segundos. Os dois projetos ficam visíveis quando a preferência por movimento reduzido está ativa.
+- `assets/js/experience.mjs`: entradas, transições entre seções, progresso de leitura, seção ativa e estados de falha das capturas.
+- `assets/js/premium/`: componentes do Premium Web Starter, incluindo PremiumNavigation.
+- `assets/img/`: capturas locais dos projetos e retrato otimizado. A fotografia original `foto de perfil.jpg` também permanece no projeto.
+- `assets/fonts/` e `assets/icons/`: fontes locais, favicon, ícones Lucide e respectivas licenças.
 
-Os projetos são apresentados como exemplos de soluções; o site não atribui métricas comerciais, depoimentos ou relações de contratação não documentadas. O Bruno Santos Dev é meu portfólio pessoal de desenvolvedor, publicado em domínio próprio. A fotografia original `foto de perfil.jpg` foi preservada.
+Os projetos são exemplos de soluções; o site não atribui métricas, depoimentos ou relações comerciais não documentadas. Bruno Santos Dev é o portfólio pessoal de desenvolvedor, publicado em domínio próprio.
 
 ## Validação de navegador
 
-Requer Node.js 20+ e Playwright/Chromium disponíveis no ambiente de desenvolvimento. Execute `node tests/browser.cjs`. Se o módulo estiver fora do projeto, informe seu caminho em `PLAYWRIGHT_MODULE_PATH`; para um Chromium existente, use `PLAYWRIGHT_EXECUTABLE_PATH`. O teste usa um servidor temporário, valida navegação e contatos sem enviar mensagens e não instala dependências.
+Requer Node.js 20+ e Playwright/Chromium disponíveis no ambiente de desenvolvimento. Execute `node tests/browser.cjs`. Se o módulo estiver fora do projeto, informe seu caminho em `PLAYWRIGHT_MODULE_PATH`. Para um Chromium existente, use `PLAYWRIGHT_EXECUTABLE_PATH`.
 
-Cobertura: menu móvel e Escape, retorno de foco, clique externo, fechamento por âncora, quatro larguras de tela, indicador de leitura, seção ativa, movimento reduzido inclusive ao vivo, FAQ, seis projetos, contatos contextuais, imagens locais e conteúdo sem JavaScript.
+O teste usa um servidor temporário e cobre o menu móvel, teclado, quatro larguras de tela, progresso de leitura, seção ativa, movimento reduzido, FAQ, projetos, contatos contextuais, imagens e navegação sem JavaScript. O teste de contatos verifica os destinos sem enviar mensagens.
 
-As fontes são servidas localmente. A família Bricolage Grotesque usa a instância 600, necessária aos títulos, para reduzir o download. O hero possui variantes responsivas; as imagens abaixo da primeira tela continuam sob demanda. O movimento não usa loader, porcentagem de carga ou espera artificial. O título e os contatos permanecem visíveis durante o carregamento.
-
-O domínio de publicação não foi fixado: canonical, sitemap e imagem social com URL absoluta devem ser definidos quando o endereço definitivo for confirmado. Nenhum deploy é necessário para a prévia local.
+O domínio de publicação não foi fixado. URL canônica, sitemap e imagem social absoluta podem ser definidos quando o endereço definitivo for confirmado.
